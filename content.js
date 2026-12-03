@@ -23,13 +23,19 @@ window.PORTFOLIO = {
     terminalTitle: "wonjeong@portfolio",
     terminal: [
       { key: "focus", value: "society" },
-      { key: "love", value: "Error" },
+      { key: "love", value: "people" },
       { key: "now", value: "Bigdata" }
     ],
     contactMessage: "궁금한 점이 있다면 편하게 연락해주세요.",
     footerLine: "배우고, 만들고, 기록합니다."
   },
     experience: [
+    {
+      organization: "멋쟁이사자처럼",
+      title: "부회장 · 프론트엔드 세션 진행",
+      description: "부회장으로 활동하며 동아리 구성원을 대상으로 프론트엔드 세션을 진행했습니다.",
+      tags: ["프론트엔드", "기술 교육"]
+    },
     {
       period: "8월 — 현재",
       organization: "삼성 청년 SW·AI 아카데미",
@@ -174,56 +180,158 @@ window.PORTFOLIO = {
   // 분야 필터는 projects의 category를 읽어 자동으로 만듭니다.
   projects: [
     {
-      id: "project-ai", title: "프로젝트 이름을 입력하세요",
-      category: "AI", subtitle: "프로젝트를 한 줄로 소개해주세요.",
-      period: "YYYY.MM — YYYY.MM", role: "내 역할", team: "팀 규모",
-      image: "", imageAlt: "", // 예: assets/project-ai.png
-      cover: "ai", // 이미지가 없을 때 쓸 도형: ai / app / data
-      tags: ["기술 스택", "프레임워크", "도구"],
-      summary: "어떤 사용자의 어떤 문제를 해결한 프로젝트인지 적어주세요.",
+      id: "kkujun",
+      title: "꾸준: 느려도 괜찮아",
+      category: "Service",
+      cover: "app",
+      image: "assets/찐표지.png",
+      imageAlt: "꾸준 프로젝트 발표 표지",
+      subtitle: "경계선 지능인과 느린 학습자를 위한 AI 학습·자립 지원 앱",
+      period: "2025.03 — 2025.06",
+      role: "프론트엔드 · AI 개발",
+      tags: ["Kotlin", "Spring Boot", "Flask", "Gemini API", "AWS", "MySQL"],
+      summary: "학습 속도에 맞춰 기초 문해력과 일상 대화를 반복해서 연습할 수 있는 Android 앱입니다. 학습자가 자신의 속도로 시도하고 즉시 피드백을 받을 수 있는 환경을 만드는 데 초점을 맞췄습니다.",
       details: [
-        { title: "프로젝트 소개", body: "프로젝트 배경과 해결하려던 문제를 작성해주세요." },
-        { title: "나의 역할과 기여", body: "팀의 전체 작업보다 내가 직접 맡아서 한 일을 중심으로 작성해주세요." },
-        { title: "문제 해결 과정", body: "발생한 문제, 원인, 시도한 방법과 선택 이유를 적어주세요." },
-        { title: "결과와 배운 점", body: "확인할 수 있는 결과와 다음에 개선하고 싶은 점을 정리해주세요." }
-      ],
-      links: { github: "", demo: "", document: "" }
+        {
+          title: "나의 역할과 기여",
+          body: "Kotlin으로 Android 화면을 개발하고 Gemini API 기반 AI 기능을 구현했습니다. 단어 학습, 문장 요약, 일기 피드백, 챗봇과 상황별 대화 연습에 맞춰 프롬프트를 조정했습니다. 사용자 입력에 따라 이해하기 쉬운 표현으로 피드백을 제공하고, 상황극에서는 대화를 이어가며 반복해서 연습할 수 있도록 했습니다. Flask AI 서버를 AWS Elastic Beanstalk에 배포해 앱과 연동했습니다."
+        },
+        {
+          title: "프로젝트 배경과 목표",
+          body: "느린 학습자가 학교 밖에서도 기초 학습과 일상생활에 필요한 표현을 연습할 수 있도록 기획했습니다. 단계별 학습, 맞춤형 AI 피드백, 지원 정보 연계를 통해 학습 접근성을 높이고 가정의 교육비 부담을 덜고자 했습니다."
+        },
+        {
+          title: "팀이 구현한 주요 기능",
+          body: "하루 10개 단어 학습을 퀴즈·오답노트와 연결하고, 글 요약 연습에는 AI 피드백을 제공했습니다. 카페 아르바이트 같은 일상 시나리오에서 AI와 대화하며 상황에 맞는 표현을 연습할 수 있도록 했습니다. 달력 기반 학습 진도, 연령별 자가 점검, 챗봇과 일기 피드백, 커뮤니티, 지원 기관 안내도 구현했습니다."
+        },
+        {
+          title: "팀 시스템 아키텍처",
+          body: "Kotlin Android 앱을 Spring Boot API와 Flask AI 서버에 연동했습니다. Spring Boot는 인증·학습 기록·커뮤니티 등을 처리하고, Flask는 Gemini API를 활용한 학습 피드백과 상황극 대화를 담당합니다. AWS Elastic Beanstalk로 배포하고 RDS MySQL과 S3를 연동했습니다.",
+          image: "assets/GS  architecture.drawio-4.png",
+          imageAlt: "Android 앱, Spring Boot 백엔드, Flask AI 서버와 AWS 인프라의 연결 구조",
+          caption: "꾸준 서비스 아키텍처"
+        },
+        {
+          title: "사용자 요구 조사와 결과",
+          body: "팀은 공무원과 사회복지사를 인터뷰해 공공 서비스 연계 방안과 감정 표현 연습의 필요성을 조사했습니다. 산학협력 프로젝트에서 1위를 기록했습니다."
+        }
+      ]
     },
     {
-      id: "project-service", title: "서비스 프로젝트 이름",
-      category: "Service", subtitle: "사용자에게 어떤 가치를 주는 서비스인가요?",
-      period: "YYYY.MM — YYYY.MM", role: "내 역할", team: "팀 규모",
-      image: "", imageAlt: "", cover: "app",
-      tags: ["기술 스택", "프레임워크"],
-      summary: "서비스의 목적과 직접 구현한 핵심 기능을 간단히 소개해주세요.",
+      id: "hand-bone-segmentation",
+      title: "Hand Bone Segmentation",
+      category: "AI",
+      cover: "ai",
+      image: "assets/image (16).png",
+      imageAlt: "Hand Bone Segmentation 프로젝트 대표 이미지",
+      subtitle: "손 X-ray에서 29개 손뼈 영역을 분할하는 컴퓨터 비전 프로젝트",
+      period: "2024.11",
+      role: "모델 실험 · 결과 시각화 · 검증 설계",
+      team: "부스트캠프 AI Tech 7기 · CV 19팀 · 6인",
+      tags: ["PyTorch", "Segmentation Models PyTorch", "DeepLabV3+", "Albumentations", "Streamlit"],
+      summary: "손 X-ray에서 손가락뼈, 손등뼈, 손목뼈를 픽셀 단위로 분할했습니다. 저는 DeepLabV3+ 모델 실험, Streamlit 예측 결과 시각화, Stratified Group K-fold 구현을 맡았습니다.",
       details: [
-        { title: "프로젝트 소개", body: "프로젝트의 배경과 주요 기능을 작성해주세요." },
-        { title: "나의 역할과 기여", body: "어떤 기능을 담당하고 어떻게 구현했는지 작성해주세요." },
-        { title: "문제 해결과 결과", body: "어려웠던 점과 해결 과정, 그 결과를 작성해주세요." }
-      ], links: { github: "", demo: "", document: "" }
+        {
+          title: "데이터 분석과 모델 실험",
+          body: "X-ray를 살펴보며 손목이 꺾인 사례, 반지나 철심이 함께 찍힌 이미지, 손목뼈가 다른 뼈와 겹치는 사례를 확인했습니다. MobileNet 백본의 DeepLabV3+를 사용하고 좌우 반전을 기본으로 두었습니다. 손목 각도 차이에 대응하기 위한 회전과 뼈 경계를 구분하기 위한 선명도 조정 등 증강을 하나씩 적용해 효과를 비교했습니다. 학습률과 스케줄러도 조정해 담당 모델의 검증 Dice를 0.9656에서 0.9714로 높였습니다."
+        },
+        {
+          title: "Streamlit 예측 결과 시각화",
+          body: "제출 CSV에 저장된 RLE(Run-Length Encoding)를 픽셀 마스크로 복원하고, 뼈 클래스마다 다른 색을 입혀 원본 X-ray 위에 겹쳐 볼 수 있게 했습니다. 프로젝트 초반에 구현해 팀원들이 예측 영역과 뼈 경계의 오류를 이미지별로 확인하는 데 활용했습니다."
+        },
+        {
+          title: "Stratified Group K-fold 구현",
+          body: "같은 사람의 좌우 손이 학습과 검증 세트로 갈라지지 않도록 실험에 Group K-fold를 사용했습니다. 손목이 꺾인 사례가 특정 fold에 몰리는 문제를 줄이기 위해, 메타데이터에 손목 꺾임 여부를 추가하고 이를 층화 기준으로 쓰는 Stratified Group K-fold를 구현했습니다. 대회 기간에는 구현까지 마쳤습니다."
+        },
+        {
+          title: "팀 최종 결과 · Public",
+          body: "팀은 여러 분할 모델의 픽셀별 예측을 Hard Voting으로 결합했습니다. 최종 Public Dice는 0.9756으로 23팀 중 3위였습니다.",
+          image: "assets/public_score.png",
+          imageAlt: "Public 리더보드 3위, Dice 0.9756",
+          caption: "Public 리더보드 · 3위 / 23팀 · Dice 0.9756"
+        },
+        {
+          title: "팀 최종 결과 · Private",
+          body: "최종 Private Dice는 0.9767로 23팀 중 4위였습니다.",
+          image: "assets/private_score.png",
+          imageAlt: "Private 리더보드 4위, Dice 0.9767",
+          caption: "Private 리더보드 · 4위 / 23팀 · Dice 0.9767"
+        }
+      ]
     },
     {
-      id: "project-data", title: "데이터 프로젝트 이름",
-      category: "Data", subtitle: "데이터로 해결한 문제를 소개해주세요.",
-      period: "YYYY.MM — YYYY.MM", role: "내 역할", team: "팀 규모",
-      image: "", imageAlt: "", cover: "data",
-      tags: ["기술 스택", "데이터 도구"],
-      summary: "어떤 데이터를 다루고 어떤 흐름으로 처리했는지 소개해주세요.",
+      id: "multilingual-receipt-ocr",
+      title: "다국어 영수증 OCR",
+      category: "AI",
+      cover: "ai",
+      image: "assets/(출처_ [Data-Centric CV] (3강) OCR Tasks).png",
+      imageAlt: "OCR 작업 예시 이미지 · 부스트캠프 Data-Centric CV OCR Tasks 강의",
+      subtitle: "중국어·일본어·태국어·베트남어 영수증의 텍스트 영역 검출",
+      role: "W&B Sweep 구축 · 온라인 데이터 증강",
+      team: "부스트캠프 AI Tech 7기 · CV 24팀 · 5인",
+      tags: ["Weights & Biases", "CVAT", "Text Detection", "Augmentation"],
+      summary: "4개 언어로 작성된 영수증 JPG에서 글자가 있는 위치를 검출했습니다. 학습 이미지 400장과 테스트 이미지 120장을 사용했고, 검출한 영역의 좌표를 UFO 형식으로 출력했습니다.",
       details: [
-        { title: "프로젝트 소개", body: "다룬 데이터와 프로젝트의 목표를 작성해주세요." },
-        { title: "나의 역할과 기여", body: "직접 설계하거나 구현한 부분을 작성해주세요." },
-        { title: "문제 해결과 결과", body: "문제를 확인하고 개선한 과정과 결과를 작성해주세요." }
-      ], links: { github: "", demo: "", document: "" }
+        {
+          title: "W&B Sweep을 활용한 실험 환경 구축",
+          body: "Weights & Biases Sweep을 학습 코드에 연결해 데이터 증강 파라미터를 바꿔 실행하고 실험별 F1 점수를 비교할 수 있도록 했습니다. 프로젝트 후반에 구현을 마쳐 팀 전체가 활용할 수 있는 실험 시간은 제한적이었습니다."
+        },
+        {
+          title: "온라인 데이터 증강 실험",
+          body: "학습 중 영수증 이미지에 적용할 증강을 실험했습니다. 흑백 변환, ISO 노이즈, 노이즈 제거 등을 비교했고, 정규화와 밝기 조정, CLAHE, ISO 노이즈의 파라미터를 조정했습니다."
+        },
+        {
+          title: "데이터 재라벨링과 팀 학습 전략",
+          body: "팀원들과 CVAT으로 텍스트 영역을 검수하고, 글자가 없는 구분선에 붙은 박스를 제거하거나 글자 범위를 벗어난 좌표를 수정했습니다. 팀은 원본과 선명도 조정·노이즈 제거 버전을 합쳐 학습 데이터셋을 세 배로 늘렸습니다. 이 데이터셋으로 학습한 모델이 팀 실험에서 가장 높은 Public F1을 기록했습니다."
+        },
+        {
+          title: "팀 최종 결과 · Public",
+          body: "Public 리더보드에서 F1 0.9112로 9위를 기록했습니다. Precision은 0.9385, Recall은 0.8855였습니다.",
+          image: "assets/ocr_public.png",
+          imageAlt: "OCR Public 리더보드 9위, F1 0.9112",
+          caption: "Public 리더보드 · 9위 · F1 0.9112"
+        },
+        {
+          title: "팀 최종 결과 · Private",
+          body: "Private 리더보드에서 F1 0.9040으로 9위를 기록했습니다. Precision은 0.9390, Recall은 0.8716이었습니다.",
+          image: "assets/ocr_private.png",
+          imageAlt: "OCR Private 리더보드 9위, F1 0.9040",
+          caption: "Private 리더보드 · 9위 · F1 0.9040"
+        }
+      ]
     }
   ],
   skills: [
-    { category: "Languages", description: "사용한 언어를 정리해주세요.", items: ["언어 이름", "언어 이름"] },
-    { category: "AI & Data", description: "학습·분석·처리에 사용한 기술.", items: ["프레임워크", "라이브러리"] },
-    { category: "Development", description: "서비스 개발에 사용한 기술.", items: ["프레임워크", "데이터베이스"] },
-    { category: "Tools & Cloud", description: "함께 만들고 배포하는 도구.", items: ["협업 도구", "클라우드"] }
+    {
+      category: "Languages",
+      items: ["Python", "SQL", "Kotlin", "C++", "JavaScript", "HTML5/CSS"]
+    },
+    {
+      category: "AI & Data",
+      items: [
+        "PyTorch", "TensorFlow", "MMDetection/MMSegmentation", "Albumentations",
+        "Weights & Biases", "LangGraph", "Gemini/Claude API", "Pandas", "NumPy",
+        "PySpark", "Spark", "Kafka", "Flink", "Matplotlib", "Tableau"
+      ]
+    },
+    {
+      category: "Development",
+      groups: [
+        { label: "프레임워크", items: ["FastAPI", "Flask", "Streamlit"] },
+        { label: "데이터베이스", items: ["MySQL"] }
+      ]
+    },
+    {
+      category: "Tools & Cloud",
+      groups: [
+        { label: "협업 도구", items: ["GitHub", "Notion", "Slack", "Mattermost"] },
+        { label: "클라우드", items: ["AWS", "Docker"] }
+      ]
+    }
   ],
   awards: [
-    { year: "YYYY", title: "수상 또는 활동명", organization: "주최기관", description: "수상 내역이나 활동 내용을 적어주세요.", badge: "수상" },
-    { year: "YYYY", title: "또 다른 수상 또는 활동명", organization: "주최기관", description: "어떤 도전이었는지 간단히 소개해주세요.", badge: "활동" }
+    { year: "2025", title: "산학프로젝트 1위", organization: "한국항공대학교", description: "느린 학습자의 학습과 자립을 지원하는 Android 앱 ‘꾸준: 느려도 괜찮아’로 1위를 수상했습니다.", badge: "1위" },
+    { year: "2024", title: "제1회 한진 × 항공대 아이디어 허브 공모전", organization: "㈜한진 · 한국항공대학교", description: "41개 팀 중 4위로 우수상을 받았습니다. 직구 플랫폼 ‘후타운’에 블로그형 SNS 기능을 제안하고, 기존 앱의 이용 흐름을 분석해 개선 화면을 Figma 목업으로 제작했습니다.", badge: "우수상" },
+    { year: "2026", title: "교통사고 영상 AI 모델 개발 경진대회", organization: "DACON", description: "교통사고 영상 전처리와 모델 학습·추론을 담당했습니다. 원본과 재촬영 영상을 구분하는 Stage 1에서 0.9701을 기록했습니다.", badge: "참가" }
   ]
 };

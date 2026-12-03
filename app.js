@@ -86,6 +86,7 @@
   }
   renderTimeline(data.experience, "#experience-list", "#experience");
   renderTimeline(data.education, "#education-list", "#education");
+  renderTimeline(data.training, "#training-list", "#training");
 
   const projects = data.projects || [];
   const coverClass = (item) => ["ai", "app", "data"].includes(item.cover) ? item.cover : "ai";
@@ -105,7 +106,7 @@
   $("#projects").hidden = !projects.length;
   const categories = ["전체", ...new Set(projects.map((project) => project.category).filter(Boolean))];
   $("#project-filters").innerHTML = categories.map((category, index) => `<button class="filter" type="button" data-filter-index="${index}" aria-pressed="${index === 0}">${escape(category)}</button>`).join("");
-  $("#project-grid").innerHTML = projects.map((project, index) => `<article class="project-card" data-project-index="${index}">${cover(project)}<div class="project-body"><div class="project-meta"><span>${escape(project.category)}</span><span>${escape(project.period)}</span></div><h3>${escape(project.title)}</h3><p class="project-subtitle">${escape(project.subtitle)}</p>${tagList(project.tags)}<div class="project-bottom"><span>${escape(project.role)}</span><button class="detail-button" type="button" data-detail-index="${index}" aria-label="${escape(project.title)} 상세 보기">자세히 보기 <span aria-hidden="true">+</span></button></div></div></article>`).join("");
+  $("#project-grid").innerHTML = projects.map((project, index) => `<article class="project-card" data-project-index="${index}">${cover(project)}<div class="project-body"><div class="project-meta"><span>${escape(project.category)}</span><span>${escape(project.period)}</span></div><h3>${escape(project.title)}</h3>${project.subtitle ? `<p class="project-subtitle">${escape(project.subtitle)}</p>` : ""}${tagList(project.tags)}<div class="project-bottom"><span>${escape(project.role)}</span><button class="detail-button" type="button" data-detail-index="${index}" aria-label="${escape(project.title)} 상세 보기">자세히 보기 <span aria-hidden="true">+</span></button></div></div></article>`).join("");
   attachImageFallbacks($("#project-grid"));
   $("#project-filters").addEventListener("click", (event) => {
     const button = event.target.closest("[data-filter-index]");
@@ -123,11 +124,17 @@
 
   const dialog = $("#project-dialog");
   let detailTrigger;
+  function projectDetail(detail) {
+    const image = safeUrl(detail.image, { asset: true });
+    const figure = image ? `<figure class="dialog-figure"><a href="${escape(image)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(detail.caption || detail.title)} (새 탭에서 크게 보기)"><img src="${escape(image)}" alt="${escape(detail.imageAlt || detail.title)}" loading="lazy"></a>${detail.caption ? `<figcaption>${escape(detail.caption)}</figcaption>` : ""}</figure>` : "";
+    return `<section class="dialog-section"><h3>${escape(detail.title)}</h3><p>${escape(detail.body)}</p>${figure}</section>`;
+  }
   function openProject(index, trigger) {
     const project = projects[index];
     if (!project) return;
     detailTrigger = trigger;
-    $("#dialog-content").innerHTML = `${cover(project, "dialog-cover")}<p class="dialog-category">${escape(project.category)}</p><h2 class="dialog-title" id="dialog-title">${escape(project.title)}</h2><p class="dialog-summary">${escape(project.summary)}</p><div class="dialog-metadata"><span>${escape(project.period)}</span><span>역할 · ${escape(project.role)}</span><span>${escape(project.team)}</span></div>${tagList(project.tags)}${(project.details || []).map((detail) => `<section class="dialog-section"><h3>${escape(detail.title)}</h3><p>${escape(detail.body)}</p></section>`).join("")}<div class="dialog-links">${link(project.links?.github, "GitHub", "button button-outline")}${link(project.links?.demo, "서비스 보기", "button")}${link(project.links?.document, "문서 보기", "button button-outline")}</div>`;
+    const metadata = [project.period, project.role && `역할 · ${project.role}`, project.team].filter(Boolean);
+    $("#dialog-content").innerHTML = `${cover(project, "dialog-cover")}<p class="dialog-category">${escape(project.category)}</p><h2 class="dialog-title" id="dialog-title">${escape(project.title)}</h2>${project.summary ? `<p class="dialog-summary">${escape(project.summary)}</p>` : ""}${metadata.length ? `<div class="dialog-metadata">${metadata.map((value) => `<span>${escape(value)}</span>`).join("")}</div>` : ""}${tagList(project.tags)}${(project.details || []).map(projectDetail).join("")}<div class="dialog-links">${link(project.links?.github, "GitHub", "button button-outline")}${link(project.links?.demo, "서비스 보기", "button")}${link(project.links?.document, "문서 보기", "button button-outline")}</div>`;
     attachImageFallbacks($("#dialog-content"));
     dialog.showModal();
     dialog.scrollTop = 0;
@@ -150,7 +157,10 @@
   });
 
   $("#skills").hidden = !data.skills?.length;
-  $("#skill-grid").innerHTML = (data.skills || []).map((skill) => `<article class="skill-card"><h3>${escape(skill.category)}</h3><p>${escape(skill.description)}</p>${tagList(skill.items)}</article>`).join("");
+  $("#skill-grid").innerHTML = (data.skills || []).map((skill) => {
+    const groups = (skill.groups || []).map(({ label, items }) => `<p>${escape(label)}</p>${tagList(items)}`).join("");
+    return `<article class="skill-card"><h3>${escape(skill.category)}</h3>${skill.description ? `<p>${escape(skill.description)}</p>` : ""}${tagList(skill.items)}${groups}</article>`;
+  }).join("");
   $("#awards").hidden = !data.awards?.length;
   $("#awards-list").innerHTML = (data.awards || []).map((award) => `<article class="award-row"><span class="award-year">${escape(award.year)}</span><div><h3>${escape(award.title)}</h3><p class="award-org">${escape(award.organization)}</p><p class="award-description">${escape(award.description)}</p></div>${award.badge ? `<span class="type-badge">${escape(award.badge)}</span>` : ""}</article>`).join("");
   const emailLink = profile.email ? link(`mailto:${profile.email}`, profile.email, "button") : "";
