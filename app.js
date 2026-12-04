@@ -76,15 +76,18 @@
     $("#resume-button").replaceWith(resumeLink);
   } else $("#resume-button").addEventListener("click", () => window.print());
 
-  function renderTimeline(items, target, section) {
+  function renderTimeline(items, target, section, { titleFirst = false } = {}) {
     $(section).hidden = !items?.length;
-    $(target).innerHTML = (items || []).map((item) => `<article class="timeline-item">
+    $(target).innerHTML = (items || []).map((item) => {
+      const [heading, subtitle] = titleFirst && item.title ? [item.title, item.organization] : [item.organization, item.title];
+      return `<article class="timeline-item">
       <div class="timeline-top"><span class="timeline-period">${escape(item.period)}</span>${item.type ? `<span class="type-badge">${escape(item.type)}</span>` : ""}</div>
-      <h3>${escape(item.organization)}</h3><p class="timeline-role">${escape(item.title)}</p>
+      <h3>${escape(heading)}</h3>${subtitle ? `<p class="timeline-role">${escape(subtitle)}</p>` : ""}
       ${item.description ? `<p class="timeline-description">${escape(item.description)}</p>` : ""}
-      ${item.highlights?.length ? `<ul class="highlights">${item.highlights.map((text) => `<li>${escape(text)}</li>`).join("")}</ul>` : ""}${tagList(item.tags)}</article>`).join("");
+      ${item.highlights?.length ? `<ul class="highlights">${item.highlights.map((text) => `<li>${escape(text)}</li>`).join("")}</ul>` : ""}${tagList(item.tags)}</article>`;
+    }).join("");
   }
-  renderTimeline(data.experience, "#experience-list", "#experience");
+  renderTimeline(data.experience, "#experience-list", "#experience", { titleFirst: true });
   renderTimeline(data.education, "#education-list", "#education");
   renderTimeline(data.training, "#training-list", "#training");
 
