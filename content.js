@@ -10,8 +10,8 @@ window.PORTFOLIO = {
     name: "정원정",
     brand: "wonjeong.dev", // 표시용 이름입니다. 실제 도메인을 뜻하지 않습니다.
     role: "Software · AI · Data",
-    headline: "배우던 날의 막막함을\n기억합니다.", // \n은 줄바꿈
-    intro: "여러 산업에 관심이 있으며 현장의 문제를 SW와 AI로 해결해나가고 싶습니다. 웃음으로 분위기를 편하게 만들고 상대방의 입장을 이해하는 커뮤니케이션 능력을 바탕으로 교육 컨텐츠를 개발하겠습니다.",
+    headline: "사람의 이야기를 듣고,\n기술을 이해하기 쉽게 풀어냅니다.", // \n은 줄바꿈
+    intro: "여러 산업에 관심이 있으며 현장의 문제를 SW와 AI로 해결해나가고 싶습니다. 소프트웨어를 전공하고 AI를 공부하며 기술이 실제 현장에서 어떻게 쓰이는지에 관심을 키웠습니다. 사람들과 이야기할 때는 가벼운 웃음으로 분위기를 풀고, 상대가 어디에서 막혔는지 먼저 묻는 편입니다. 이런 소통 방식을 살려 처음 배우는 사람도 편하게 질문하고 직접 실습해볼 수 있는 AI 교육 콘텐츠를 만들고 싶습니다.",
     photo: "assets/profile.jpg", // 예: assets/profile.jpg
     photoAlt: "프로필 사진을 넣을 자리",
     email: "wj3714@naver.com", // 이메일을 넣으면 연락/주소 복사 버튼이 표시됩니다.
@@ -34,6 +34,8 @@ window.PORTFOLIO = {
       period: "2026.08 — 현재",
       organization: "삼성 청년 SW·AI 아카데미",
       title: "SSAFY 기자단 영상 담당",
+      instagram: "https://www.instagram.com/ssafycial16_wj?gwpx=cWIwcW91cXl2NjFx",
+      instagramHandle: "@ssafycial16_wj",
       type: "콘텐츠 제작",
       description:
         "SSAFY 지원을 고려하는 예비 17기에게 교육 생활을 소개하기 위해 인스타그램 릴스를 제작했습니다.",
@@ -65,6 +67,32 @@ window.PORTFOLIO = {
       period: "2025.03 — 2025.05",
       organization: "한국항공대학교",
       title: "비교과엑스포 홍보단",
+      gallery: [
+        {
+          title: "포스터 제작",
+          images: [
+            { src: "assets/비교과엑스포 포스터1.jpg", caption: "행사 일정과 프로그램을 담은 안내 포스터" },
+            { src: "assets/비교과엑스포 포스터2.jpg", caption: "참여 혜택을 소개하는 홍보 포스터" },
+            { src: "assets/비교과엑스포 포스터3.jpg", caption: "항공기 이미지로 구성한 홍보 포스터" }
+          ]
+        },
+        {
+          title: "현수막 제작과 설치",
+          images: [
+            { src: "assets/비교과엑스포 현수막.jpg", caption: "행사명과 일시·장소를 담은 현수막 디자인" },
+            { src: "assets/홍보단 현수막 실제로 달린 사진.jpg", caption: "교내 게시대에 설치된 현수막" }
+          ]
+        },
+        {
+          title: "행사 현장 운영",
+          images: [
+            { src: "assets/홍보단 스태프 행사 스탠바이.jpg", caption: "행사 시작 전 준비를 마친 부스" },
+            { src: "assets/홍보단 행사 이후 뒷정리 사진.jpg", caption: "행사 종료 후 정리와 원상복구" },
+            { src: "assets/홍보단 스태프 셀카.jpg", caption: "엑스포 스태프 명찰" },
+            { src: "assets/홍보단 단체사진.jpg", caption: "홍보단 단체사진" }
+          ]
+        }
+      ],
       type: "홍보·운영",
       description:
         "비교과엑스포 홍보 기획에 참여하고 현수막·포스터 제작과 행사 현장 운영을 담당했습니다.",
@@ -78,6 +106,7 @@ window.PORTFOLIO = {
       period: "2024.03 — 2024.11",
       organization: "한국항공대학교",
       title: "멋쟁이사자처럼 12기 부회장",
+      proof: { image: "assets/proof-likelion.webp", pdf: "assets/멋쟁이사자처럼 수료증.pdf" },
       type: "교육",
       description: "부회장으로 활동하며 아기사자들을 대상으로 프론트엔드 세션을 진행했습니다.",
       highlights: [
@@ -90,21 +119,50 @@ window.PORTFOLIO = {
       period: "2024.05 — 2024.06",
       organization: "한국항공대학교",
       title: "교내 1:1 SW 멘토링",
+      galleryLabel: "보고서 보기",
+      gallery: [
+        {
+          title: "SW 멘토링 활동 결과 보고서",
+          layout: "pages",
+          images: Array.from({ length: 10 }, (_, index) => ({
+            src: `assets/sw-mentoring-report-${String(index + 1).padStart(2, "0")}.webp`,
+            caption: `활동 결과 보고서 ${index + 1} / 10쪽`
+          }))
+        }
+      ],
       type: "교육",
       description:
         "코딩입문 과목을 수강하는 공학계열 학생을 대상으로 총 6회, 12시간의 멘토링을 진행했습니다.",
       highlights: [
         "온라인 3회·오프라인 3회에 걸쳐 Python 개념 설명 진행",
         "과제의 정답 노출과 출력 순서 문제를 짚고, 함수 분리와 실행 흐름을 설명한 피드백 제공",
-        "다음 학기 학습을 위한 C++ 기초 설명과 코드 실행 시연",
+        "다음 학기 학습을 위한 C 기초 설명과 코드 실행 시연",
         "멘티가 코딩입문 과목에서 A+ 취득"
       ],
-      tags: ["Python", "C++", "Notion"]
+      tags: ["Python", "C", "Notion"]
     },
     {
       period: "2024.01.03 — 2024.01.05",
       organization: "한국항공대학교",
       title: "겨울 항공우주캠프 초등부 멘토",
+      galleryLabel: "활동 사진 보기",
+      galleryVideo: { youtubeId: "kziCNzihHSs", title: "항공우주캠프 스케치 영상" },
+      gallery: [
+        {
+          title: "멘토 활동 현장",
+          images: [
+            { src: "assets/항공우주캠프_멘토활동사진.jpg", caption: "초등부 프로그램 진행을 돕는 모습" },
+            { src: "assets/항공우주캠프_명찰.jpg", caption: "캠프에서 착용한 ‘우리별’ 반 명찰" }
+          ]
+        },
+        {
+          title: "참가 학생과 운영진",
+          images: [
+            { src: "assets/항공우주캠프_우리반 아이들 단체사진.jpg", caption: "항공기 앞에서 촬영한 담당 반 단체사진" },
+            { src: "assets/항공우주캠프_멘토들과 스태프들 단체사진.jpg", caption: "함께 캠프를 운영한 멘토와 스태프" }
+          ]
+        }
+      ],
       type: "교육·운영",
       description:
         "초등학교 6학년 학생들을 담당하며 2박 3일간 수업·실습 보조와 기숙사 생활 지도를 맡았습니다.",
@@ -169,6 +227,7 @@ window.PORTFOLIO = {
       period: "2024.08 - 2025.02", // 정확한 교육 기간 입력
       organization: "네이버 커넥트재단",
       title: "부스트캠프 AI Tech 7기 · Computer Vision",
+      proof: { image: "assets/proof-boostcamp.webp", pdf: "assets/부스트캠프 AI Tech 7기 수료증.pdf" },
       type: "수료",
       description:
         "6개월간 AI를 학습하며 이미지 분류, 객체 탐지, OCR, Segmentation 등 4개의 Computer Vision 프로젝트를 진행했습니다.",
@@ -190,47 +249,48 @@ window.PORTFOLIO = {
       cover: "app",
       image: "assets/찐표지.png",
       imageAlt: "꾸준 프로젝트 발표 표지",
-      subtitle: "경계선 지능인과 느린 학습자를 위한 AI 학습·자립 지원 앱",
+      subtitle: "경계선 지능인의 자립을 위한 AI 학습 앱",
       period: "2025.03 — 2025.06",
       role: "프론트엔드 · AI 개발",
-      tags: ["Kotlin", "Flask", "Gemini API", "AWS", "MySQL"],
+      tags: ["Kotlin", "Retrofit", "Flask", "Gemini API", "Elastic Beanstalk", "Redis OSS"],
       links: { github: "https://github.com/GreenSnail-kau" },
-      summary: "학습 속도에 맞춰 기초 문해력과 일상 대화를 반복해서 연습할 수 있는 Android 앱입니다. 경계선 지능인도 사회에서 사람들과 어우러질 수 있는 환경을 만드는 데 초점을 맞췄습니다.",
+      demoVideo: { youtubeId: "Kr0dT2_YbVw", title: "꾸준 시연 영상" },
+      summary: "경계선 지능인이 자기 속도로 글의 문맥을 파악하고 일상 대화를 연습할 수 있도록 만든 Android 앱입니다. 저는 Gemini 기반 학습 기능과 Android 화면을 개발하고 Flask AI 서버의 배포를 맡았습니다.",
       details: [
         {
           title: "개요",
-          body: "느린 학습자가 학교 밖에서 기초 문해력과 일상 대화를 자신의 속도로 반복해 연습할 수 있는 환경을 만들고자 했습니다. 문맥 이해를 연습할 수 있도록 단어 학습, 글 요약, 일상 상황극을 구성했습니다."
+          body: "경계선 지능인 학습자는 일반 교육과정에서 수업 속도를 따라가거나 또래 관계를 맺는 데 어려움을 겪을 수 있습니다. 성인이 된 뒤에는 취업과 자립을 준비하는 데도 지원이 필요하지만, 지적장애 기준에 해당하지 않아 일부 장애인 지원 제도를 이용하기 어렵습니다. 교육부는 IQ 분포를 바탕으로 경계선 지능인이 전체 인구의 약 13.6%, 약 700만 명에 해당할 수 있다고 추정했습니다.\n\n꾸준은 이런 지원 공백에 주목해 학습자가 단어와 글의 문맥을 자기 속도로 익히고, 카페에서 주문받기나 길 안내하기 같은 일상 대화를 반복해서 연습할 수 있도록 기획한 앱입니다."
         },
         {
           title: "기술 스택",
-          body: "Kotlin으로 Android 앱을 개발하고, Spring Boot는 인증과 학습 기록, Flask와 Gemini API는 학습 피드백 및 상황극 처리에 사용했습니다. AWS Elastic Beanstalk에 배포하고 RDS MySQL에 서비스 데이터를 저장했습니다.",
+          body: "Android 화면은 Kotlin Fragment로 구성하고 Retrofit으로 Spring Boot 백엔드와 Flask AI 서버를 호출했습니다. 인증과 학습 기록은 Spring Boot와 RDS MySQL에서 관리했고, 대화 중 바뀌는 상태는 Redis OSS에 저장했습니다. 한국어 학습 데이터 구축과 모델 학습에 제약이 있었고 유료 API 지원도 어려워, 무료로 사용할 수 있던 Gemini 1.5 Flash를 선택했습니다.",
           image: "assets/GS  architecture.drawio-4.png",
           imageAlt: "Android 앱, Spring Boot 백엔드, Flask AI 서버와 AWS 인프라의 연결 구조",
           caption: "꾸준 서비스 아키텍처"
         },
         {
           title: "내 역할",
-          body: "Kotlin으로 Android 화면을 개발하고 Gemini API 기반 AI 기능을 구현했습니다. 단어 학습, 문장 요약, 일기 피드백, 챗봇과 상황별 대화 연습에 맞춰 프롬프트를 조정했습니다. 사용자 입력에 따라 이해하기 쉬운 표현으로 피드백을 제공하고, 상황극에서는 대화를 이어가며 반복해서 연습할 수 있도록 했습니다. Flask AI 서버를 AWS Elastic Beanstalk에 배포해 앱과 연동했습니다."
+          body: "상황극 선택·미션 확인·채팅·학습 결과 화면과 챗봇 채팅 화면을 구현했습니다. 상황극과 챗봇의 응답, 문장 요약과 일기 피드백을 생성하는 프롬프트를 설계했습니다. 챗봇 대화 기록과 요약·일기 결과를 백엔드로 보내도록 연동했으며, EC2에서 구동하던 Flask 서버를 Elastic Beanstalk로 옮겼습니다."
         },
         {
-          title: "트러블슈팅",
-          body: "요약 연습에서 학습자가 무엇을 고쳐야 하는지 알 수 있도록 피드백 형식을 구체화했습니다. 원문과 기준 요약, 사용자 요약, RDASS 점수를 입력으로 주고 사실성·완전성·간결성·응집성·관련성 5개 항목에 각각 10점 만점 점수와 개선 의견을 반환하도록 설계했습니다."
+          title: "트러블슈팅 · Elastic Beanstalk 배포",
+          body: "배포 명령을 반복해도 실행 버전이 표시되지 않고 환경 상태가 No Data로 남았습니다. EB CLI에 배포 대상 환경이 연결되어 있지 않아 eb use <환경 이름>으로 대상을 지정했습니다. 이후 Degraded 상태에서는 Flask 실행 설정과 의존성을 점검했습니다. Procfile을 다시 작성해 Gunicorn이 application:application을 실행하도록 하고, 누락된 sentence-transformers는 인스턴스 메모리 부족으로 설치할 수 없어 해당 라이브러리를 사용하는 RDASS 평가 경로를 잠시 비활성화했습니다. 이 과정을 거쳐 Flask AI 서버를 Elastic Beanstalk에 배포했습니다."
         },
         {
-          title: "느린 학습자 이해와 기능 설계 근거",
-          body: "느린 학습자의 학습 방법을 다룬 논문을 찾아봤지만 참고할 만한 내용이 많지 않았습니다. 대신 배우는 데는 오래 걸리지만 한 번 익히면 잘 해내는 느린 학습자들이 운영하는 식당 영상 등을 보며 이들의 특성을 이해하려 했습니다. 느린 학습자가 불편해하는 부분이 일상 대화라는 점에서 문맥을 이해하는 연습이 필요하다고 판단했고, 이를 기능으로 옮겼습니다. 기초가 되는 단어 학습을 넣고, 긴 소설의 일부를 읽은 뒤 요약하게 했습니다. 요약은 정답과 비교해 간결성 등 5가지 항목으로 점수와 피드백을 제공해 어느 부분이 부족한지 확인할 수 있게 했습니다. 카페 아르바이트생 되어 보기, 길을 묻는 낯선 사람 만나기 같은 상황을 AI와 미리 연습하는 시나리오 대화도 추가했습니다. 미리 연습해 두면 실제 상황에서 도움이 되리라 보았기 때문입니다."
+          title: "트러블슈팅 · 배포 후 대화 세션 유지",
+          body: "배포 후에는 Flask 프로세스의 딕셔너리에 저장하던 대화 상태를 요청 간에 유지하는 문제가 생겼습니다. 상황극과 챗봇의 진행 중 상태를 Redis OSS로 옮기고, session_id를 키로 대화 내역과 미션 달성 여부를 저장했습니다. 챗봇 대화가 끝나면 전체 기록을 JSON으로 백엔드에 저장하고, 새 대화를 시작할 때는 저장된 최근 5개 세션을 요약해 프롬프트에 넣었습니다."
         },
         {
-          title: "팀이 구현한 주요 기능",
-          body: "하루 10개 단어 학습을 퀴즈·오답노트와 연결하고, 글 요약 연습에는 AI 피드백을 제공했습니다. 카페 아르바이트 같은 일상 시나리오에서 AI와 대화하며 상황에 맞는 표현을 연습할 수 있도록 했습니다. 달력 기반 학습 진도, 연령별 자가 점검, 챗봇과 일기 피드백, 커뮤니티, 지원 기관 안내도 구현했습니다."
+          title: "AI 활용 · 대화와 요약 피드백 설계",
+          body: "상황극에서는 AI에 손님이나 행인의 역할을 주고, 사용자 응답을 바탕으로 미션 달성 여부와 대화 총평을 생성했습니다. 문장 요약은 사실성·완전성·간결성·응집성·관련성을 점수로 제공하고, 다음 연습에서 고칠 부분을 쉬운 말로 설명하는 종합 피드백을 바로 보여주도록 수정했습니다. 챗봇은 공감하는 말투로 3문장 이내로 답하고, 설명이 부족하면 이해하기 쉬운 추가 질문을 하도록 설계했습니다. 위험 신호가 감지되면 전문 상담 기관을 안내하도록 프롬프트에 지침도 넣었습니다."
         },
         {
-          title: "AI 활용 · 프롬프트 설계와 안전",
-          body: "모든 기능의 프롬프트에 사용자가 경계선 지능인이라는 전제를 두되, 응답에는 ‘경계선 지능인’이라는 단어를 절대 언급하지 않도록 조건을 넣었습니다. 챗봇은 공감적이고 부드러운 어투로 3문장 이내로 답하고, 사용자의 말이 미흡하면 추가 질문으로 돕게 했습니다. 폭력·자해·혐오 발언은 하지 않게 하고, 자해 충동이나 위험 신호가 감지되면 전문 상담 기관 안내를 포함해 권고하도록 했습니다. 요약 연습 피드백은 원문, 기준 요약, 사용자 요약과 RDASS 점수를 함께 주고 사실성·완전성·간결성·응집성·관련성 5가지 기준별로 10점 만점 점수와 피드백을 받도록 했습니다. 잘한 경우에는 칭찬을, 노력이 필요한 경우에는 응원과 격려를 짧게 덧붙이게 했습니다. 시나리오 대화 총평은 칭찬할 점과 개선할 점을 균형 있게 3~5문장으로, 일기에는 1~3문장의 공감 응답으로 길이를 제한했습니다."
+          title: "QA · 시스템 바와 키보드 겹침 해결",
+          body: "하단 내비게이션을 숨기면 Fragment가 시스템 바 뒤까지 확장됐고, 키보드를 열면 채팅 입력창이 가려졌습니다. WindowInsetsCompat으로 시스템 바와 키보드 영역의 높이를 측정해 화면별 하단 여백을 조정하고, 키보드가 닫히면 입력창의 추가 여백을 초기화했습니다."
         },
         {
-          title: "사용자 요구 조사와 결과",
-          body: "팀은 공무원과 사회복지사를 인터뷰해 공공 서비스 연계 방안과 감정 표현 연습의 필요성을 조사했습니다. 산학협력 프로젝트에서 1위를 기록했습니다."
+          title: "결과와 배운 점",
+          body: "Android 앱과 AI 서버를 연동해 주요 학습 기능을 시연했고, 산학프로젝트에서 1위를 수상했습니다. 백엔드 팀원과 배포 문제를 함께 점검하면서 실행 설정, 인스턴스 메모리, 세션 저장 위치까지 개발 초기에 확인해야 한다는 점을 배웠습니다."
         }
       ]
     },
@@ -343,34 +403,33 @@ window.PORTFOLIO = {
   skills: [
     {
       category: "Languages",
-      items: ["Python", "SQL", "Kotlin", "C++", "JavaScript", "HTML5/CSS"]
+      items: ["Python", "SQL", "Kotlin"]
     },
     {
       category: "AI & Data",
       items: [
-        "PyTorch", "TensorFlow", "MMDetection/MMSegmentation", "Albumentations",
-        "Weights & Biases", "LangGraph", "Gemini/Claude API", "Pandas", "NumPy",
-        "PySpark", "Spark", "Kafka", "Flink", "Matplotlib", "Tableau"
+        "PyTorch", "Gemini API", "Pandas", "NumPy", "Albumentations",
+        "Weights & Biases", "PySpark"
       ]
     },
     {
       category: "Development",
       groups: [
-        { label: "프레임워크", items: ["FastAPI", "Flask", "Streamlit"] },
+        { label: "프레임워크", items: ["Flask", "Streamlit"] },
         { label: "데이터베이스", items: ["MySQL"] }
       ]
     },
     {
       category: "Tools & Cloud",
       groups: [
-        { label: "협업 도구", items: ["GitHub", "Notion", "Slack", "Mattermost"] },
-        { label: "클라우드", items: ["AWS", "Docker"] }
+        { label: "협업 도구", items: ["GitHub", "Notion"] },
+        { label: "클라우드", items: ["AWS"] }
       ]
     }
   ],
   awards: [
-    { year: "2026", title: "교통사고 영상 AI 모델 개발 경진대회", organization: "DACON", description: "교통사고 영상 전처리와 모델 학습·추론을 담당했습니다. 원본과 재촬영 영상을 구분하는 Stage 1에서 0.9701을 기록했습니다.", badge: "참가" },
-    { year: "2025", title: "산학프로젝트 1위", organization: "한국항공대학교", description: "느린 학습자의 학습과 자립을 지원하는 Android 앱 ‘꾸준: 느려도 괜찮아’로 1위를 수상했습니다.", badge: "1위" },
-    { year: "2024", title: "제1회 한진 × 항공대 아이디어 허브 공모전", organization: "㈜한진 · 한국항공대학교", description: "41개 팀 중 4위로 우수상을 받았습니다. 직구 플랫폼 ‘후타운’에 블로그형 SNS 기능을 제안하고, 기존 앱의 이용 흐름을 분석해 개선 화면을 Figma 목업으로 제작했습니다.", badge: "우수상" }
+    { year: "2026", title: "교통사고 영상 AI 모델 개발 경진대회", organization: "DACON", description: "원본과 재촬영 영상을 구분하는 Stage 1에서 재촬영 데이터 수집과 모델 실험을 진행했습니다. 같은 모니터를 휴대폰 기종만 바꿔 찍은 600개 영상으로는 0.66점대였고, 무작위 분할 실험에서는 0.83점대였습니다. 촬영 조건이 비슷하다는 가설을 세워 휴대폰·태블릿 등 재생 화면과 촬영 기기 조합을 바꾼 영상 300개를 추가해 0.9663점을 기록했습니다. 이후 학습률을 조정해 최종 0.97008점을 달성했습니다.", badge: "참가", proof: { image: "assets/데이콘_리더보드.png" } },
+    { year: "2025", title: "산학프로젝트 1위", organization: "한국항공대학교", description: "느린 학습자의 학습과 자립을 지원하는 Android 앱 ‘꾸준: 느려도 괜찮아’로 1위를 수상했습니다.", badge: "1위", proof: { image: "assets/proof-capstone.webp", pdf: "assets/산학프로젝트 상장.pdf" } },
+    { year: "2024", title: "제1회 한진 × 항공대 아이디어 허브 공모전", organization: "㈜한진 · 한국항공대학교", description: "41개 팀 중 4위로 우수상을 받았습니다. 직구 플랫폼 ‘훗타운’에 블로그형 SNS 기능을 제안하고, 기존 앱의 이용 흐름을 분석해 개선 화면을 Figma 목업으로 제작했습니다.", badge: "우수상", proof: { image: "assets/proof-hanjin.webp", pdf: "assets/24한진 참가확인서_정원정.pdf" } }
   ]
 };

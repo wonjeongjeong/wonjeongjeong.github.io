@@ -76,13 +76,23 @@
     $("#resume-button").replaceWith(resumeLink);
   } else $("#resume-button").addEventListener("click", () => window.print());
 
+  function proofTrigger(item, label) {
+    const image = safeUrl(item.proof?.image, { asset: true });
+    const pdf = safeUrl(item.proof?.pdf, { asset: true });
+    if (!image) return escape(label);
+    return `<button type="button" class="proof-trigger" aria-haspopup="dialog" data-proof-image="${escape(image)}" data-proof-pdf="${escape(pdf)}" data-proof-title="${escape(item.title)}">${escape(label)} <span class="proof-label">증빙 보기</span></button>`;
+  }
+
   function renderTimeline(items, target, section, { titleFirst = false } = {}) {
     $(section).hidden = !items?.length;
-    $(target).innerHTML = (items || []).map((item) => {
+    $(target).innerHTML = (items || []).map((item, index) => {
       const [heading, subtitle] = titleFirst && item.title ? [item.title, item.organization] : [item.organization, item.title];
+      const headingText = titleFirst ? proofTrigger(item, heading) : escape(heading);
+      const galleryTrigger = item.gallery?.length ? `<button type="button" class="proof-trigger" aria-haspopup="dialog" data-gallery-index="${index}">${escape(heading)} <span class="proof-label">${escape(item.galleryLabel || "제작물 보기")}</span></button>` : "";
+      const subtitleText = titleFirst ? escape(subtitle) : proofTrigger(item, subtitle);
       return `<article class="timeline-item">
       <div class="timeline-top"><span class="timeline-period">${escape(item.period)}</span>${item.type ? `<span class="type-badge">${escape(item.type)}</span>` : ""}</div>
-      <h3>${escape(heading)}</h3>${subtitle ? `<p class="timeline-role">${escape(subtitle)}</p>` : ""}
+      <h3>${galleryTrigger || headingText}${link(item.instagram, item.instagramHandle, "proof-label")}</h3>${subtitle ? `<p class="timeline-role">${subtitleText}</p>` : ""}
       ${item.description ? `<p class="timeline-description">${escape(item.description)}</p>` : ""}
       ${item.highlights?.length ? `<ul class="highlights">${item.highlights.map((text) => `<li>${escape(text)}</li>`).join("")}</ul>` : ""}${tagList(item.tags)}</article>`;
     }).join("");
@@ -127,6 +137,10 @@
 
   const dialog = $("#project-dialog");
   let detailTrigger;
+  function youtubePlayer(video) {
+    if (!video || !/^[\w-]{11}$/.test(video.youtubeId)) return "";
+    return `<iframe class="youtube-player" src="https://www.youtube-nocookie.com/embed/${video.youtubeId}" title="${escape(video.title)}" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>${link(`https://youtu.be/${video.youtubeId}`, "YouTube에서 열기", "button button-outline activity-link")}`;
+  }
   function projectDetail(detail) {
     const image = safeUrl(detail.image, { asset: true });
     const figure = image ? `<figure class="dialog-figure"><a href="${escape(image)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(detail.caption || detail.title)} (새 탭에서 크게 보기)"><img src="${escape(image)}" alt="${escape(detail.imageAlt || detail.title)}" loading="lazy"></a>${detail.caption ? `<figcaption>${escape(detail.caption)}</figcaption>` : ""}</figure>` : "";
@@ -137,8 +151,12 @@
     if (!project) return;
     detailTrigger = trigger;
     const metadata = [project.period, project.role && `역할 · ${project.role}`, project.team].filter(Boolean);
+    const player = youtubePlayer(project.demoVideo);
+    const videoSection = player ? `<section class="dialog-section dialog-demo" aria-labelledby="dialog-demo-title"><h3 id="dialog-demo-title">시연 영상</h3><p>서비스 배포는 중단되어 시연 영상으로 기능을 소개합니다.</p>${player}</section>` : "";
     $("#dialog-content").innerHTML = `${cover(project, "dialog-cover")}<p class="dialog-category">${escape(project.category)}</p><h2 class="dialog-title" id="dialog-title">${escape(project.title)}</h2>${project.summary ? `<p class="dialog-summary">${escape(project.summary)}</p>` : ""}${metadata.length ? `<div class="dialog-metadata">${metadata.map((value) => `<span>${escape(value)}</span>`).join("")}</div>` : ""}${tagList(project.tags)}${(project.details || []).map(projectDetail).join("")}<div class="dialog-links">${link(project.links?.github, "GitHub", "button button-outline")}${link(project.links?.demo, "서비스 보기", "button")}${link(project.links?.document, "문서 보기", "button button-outline")}</div>`;
-    attachImageFallbacks($("#dialog-content"));
+    const dialogContent = $("#dialog-content");
+    if (videoSection) dialogContent.insertAdjacentHTML("beforeend", videoSection);
+    attachImageFallbacks(dialogContent);
     dialog.showModal();
     dialog.scrollTop = 0;
     document.body.classList.add("modal-open");
@@ -155,6 +173,7 @@
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
   dialog.addEventListener("close", () => {
+    if (!dialog.open) dialog.querySelector(".youtube-player")?.remove();
     document.body.classList.remove("modal-open");
     detailTrigger?.focus();
   });
@@ -165,7 +184,37 @@
     return `<article class="skill-card"><h3>${escape(skill.category)}</h3>${skill.description ? `<p>${escape(skill.description)}</p>` : ""}${tagList(skill.items)}${groups}</article>`;
   }).join("");
   $("#awards").hidden = !data.awards?.length;
-  $("#awards-list").innerHTML = (data.awards || []).map((award) => `<article class="award-row"><span class="award-year">${escape(award.year)}</span><div><h3>${escape(award.title)}</h3><p class="award-org">${escape(award.organization)}</p><p class="award-description">${escape(award.description)}</p></div>${award.badge ? `<span class="type-badge">${escape(award.badge)}</span>` : ""}</article>`).join("");
+  $("#awards-list").innerHTML = (data.awards || []).map((award) => `<article class="award-row"><span class="award-year">${escape(award.year)}</span><div><h3>${proofTrigger(award, award.title)}</h3><p class="award-org">${escape(award.organization)}</p><p class="award-description">${escape(award.description)}</p></div>${award.badge ? `<span class="type-badge">${escape(award.badge)}</span>` : ""}</article>`).join("");
+
+  const proofDialog = $("#proof-dialog");
+  $("#main").addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-proof-image]");
+    if (!trigger) return;
+    const { proofTitle, proofImage, proofPdf } = trigger.dataset;
+    $("#proof-title").textContent = proofTitle;
+    $("#proof-content").innerHTML = `<img src="${escape(proofImage)}" alt="${escape(proofTitle)} 증빙 자료">${link(proofPdf, "PDF 원본 보기", "button button-outline activity-link")}`;
+    proofDialog.showModal();
+    proofDialog.scrollTop = 0;
+  });
+  $("#experience-list").addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-gallery-index]");
+    if (!trigger) return;
+    const item = data.experience[Number(trigger.dataset.galleryIndex)];
+    $("#proof-title").textContent = item.title;
+    const sections = item.gallery.map(({ title, images, layout }) => `<section class="activity-gallery-section"><h3>${escape(title)}</h3><div class="activity-gallery-grid${layout === "pages" ? " activity-gallery-pages" : ""}">${images.map(({ src, caption }) => {
+      const image = safeUrl(src, { asset: true });
+      return `<figure><a href="${escape(image)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(caption)} (새 탭에서 크게 보기)"><img src="${escape(image)}" alt="${escape(caption)}" loading="lazy"></a><figcaption>${escape(caption)}</figcaption></figure>`;
+    }).join("")}</div></section>`).join("");
+    const video = item.galleryVideo;
+    const player = youtubePlayer(video);
+    const videoSection = player ? `<section class="activity-gallery-section"><h3>${escape(video.title)}</h3>${player}</section>` : "";
+    $("#proof-content").innerHTML = `<div class="activity-gallery"><p>${escape(item.description)}</p>${videoSection}${sections}</div>`;
+    proofDialog.showModal();
+    proofDialog.scrollTop = 0;
+  });
+  proofDialog.addEventListener("close", () => {
+    if (!proofDialog.open) $("#proof-content").replaceChildren();
+  });
   const emailLink = profile.email ? link(`mailto:${profile.email}`, profile.email, "button") : "";
   $("#contact-email").innerHTML = emailLink ? emailLink + `<button class="copy-button" id="copy-email" aria-label="이메일 주소 복사">${icons.copy}</button>` : '<span class="email-empty">이메일을 추가할 공간입니다.</span>';
   $("#copy-email")?.addEventListener("click", async () => {
