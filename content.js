@@ -430,6 +430,32 @@ window.PORTFOLIO = {
   awards: [
     { year: "2026", title: "교통사고 영상 AI 모델 개발 경진대회", organization: "DACON", description: "원본과 재촬영 영상을 구분하는 Stage 1에서 재촬영 데이터 수집과 모델 실험을 진행했습니다. 같은 모니터를 휴대폰 기종만 바꿔 찍은 600개 영상으로는 0.66점대였고, 무작위 분할 실험에서는 0.83점대였습니다. 촬영 조건이 비슷하다는 가설을 세워 휴대폰·태블릿 등 재생 화면과 촬영 기기 조합을 바꾼 영상 300개를 추가해 0.9663점을 기록했습니다. 이후 학습률을 조정해 최종 0.97008점을 달성했습니다.", badge: "참가", proof: { image: "assets/데이콘_리더보드.png" } },
     { year: "2025", title: "산학프로젝트 1위", organization: "한국항공대학교", description: "느린 학습자의 학습과 자립을 지원하는 Android 앱 ‘꾸준: 느려도 괜찮아’로 1위를 수상했습니다.", badge: "1위", proof: { image: "assets/proof-capstone.webp", pdf: "assets/산학프로젝트 상장.pdf" } },
-    { year: "2024", title: "제1회 한진 × 항공대 아이디어 허브 공모전", organization: "㈜한진 · 한국항공대학교", description: "41개 팀 중 4위로 우수상을 받았습니다. 직구 플랫폼 ‘훗타운’에 블로그형 SNS 기능을 제안하고, 기존 앱의 이용 흐름을 분석해 개선 화면을 Figma 목업으로 제작했습니다.", badge: "우수상", proof: { image: "assets/proof-hanjin.webp", pdf: "assets/24한진 참가확인서_정원정.pdf" } }
+    {
+      year: "2024",
+      title: "제1회 한진 × 항공대 아이디어 허브 공모전",
+      organization: "㈜한진 · 한국항공대학교",
+      description: "41개 팀 중 4위로 우수상을 받았습니다. 직구 플랫폼 ‘훗타운’에 블로그형 SNS 기능을 제안하고, 기존 앱의 이용 흐름을 분석해 개선 화면을 Figma 목업으로 제작했습니다.",
+      badge: "우수상",
+      proof: {
+        image: "assets/proof-hanjin.webp",
+        pdf: "assets/24한진 참가확인서_정원정.pdf",
+        project: {
+          details: [
+            { title: "훗타운 UX 개선 제안", body: "해외 구매대행 앱 훗타운에서 이용자가 ‘사줘요·팔아요’ 기능을 더 쉽게 발견하고 이용할 수 있는 방법을 제안했습니다. 팀은 키덜트와 서브컬처에 관심이 뚜렷한 이용자를 주요 대상으로 잡고, 취향을 공유하는 블로그형 커뮤니티에서 상품 탐색과 거래로 이어지는 흐름을 설계했습니다." },
+            { title: "내 역할", body: "기존 앱의 이용 흐름을 분석하고, 주요 기능을 찾고 이용하는 과정이 드러나도록 개선 화면을 Figma 목업으로 제작했습니다." }
+          ],
+          gallery: [
+            {
+              title: "Figma 목업",
+              images: [
+                { src: "assets/hoottown-home.webp", caption: "메인 화면 · 탐색 흐름 재구성 및 환율 기능" },
+                { src: "assets/hoottown-story.webp", caption: "스토리 탭 · 관심사와 취향을 공유하는 피드" },
+                { src: "assets/hoottown-support.webp", caption: "고객센터 · 앱 안에서 서비스 안내와 문의에 접근" }
+              ]
+            }
+          ]
+        }
+      }
+    }
   ]
 };

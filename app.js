@@ -187,12 +187,21 @@
   $("#awards-list").innerHTML = (data.awards || []).map((award) => `<article class="award-row"><span class="award-year">${escape(award.year)}</span><div><h3>${proofTrigger(award, award.title)}</h3><p class="award-org">${escape(award.organization)}</p><p class="award-description">${escape(award.description)}</p></div>${award.badge ? `<span class="type-badge">${escape(award.badge)}</span>` : ""}</article>`).join("");
 
   const proofDialog = $("#proof-dialog");
+  function gallerySections(gallery) {
+    return gallery.map(({ title, images, layout }) => `<section class="activity-gallery-section"><h3>${escape(title)}</h3><div class="activity-gallery-grid${layout === "pages" ? " activity-gallery-pages" : ""}">${images.map(({ src, caption }) => {
+      const image = safeUrl(src, { asset: true });
+      return `<figure><a href="${escape(image)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(caption)} (새 탭에서 크게 보기)"><img src="${escape(image)}" alt="${escape(caption)}" loading="lazy"></a><figcaption>${escape(caption)}</figcaption></figure>`;
+    }).join("")}</div></section>`).join("");
+  }
   $("#main").addEventListener("click", (event) => {
     const trigger = event.target.closest("[data-proof-image]");
     if (!trigger) return;
     const { proofTitle, proofImage, proofPdf } = trigger.dataset;
     $("#proof-title").textContent = proofTitle;
-    $("#proof-content").innerHTML = `<img src="${escape(proofImage)}" alt="${escape(proofTitle)} 증빙 자료">${link(proofPdf, "PDF 원본 보기", "button button-outline activity-link")}`;
+    const project = data.awards?.find((award) => award.title === proofTitle)?.proof?.project;
+    const projectContent = project ? `<div class="activity-gallery">${project.details.map(projectDetail).join("")}${gallerySections(project.gallery)}</div>` : "";
+    const evidence = `<img src="${escape(proofImage)}" alt="${escape(proofTitle)} 증빙 자료">${link(proofPdf, "PDF 원본 보기", "button button-outline activity-link")}`;
+    $("#proof-content").innerHTML = projectContent ? `${projectContent}<section class="activity-gallery-section"><h3>참가확인서</h3>${evidence}</section>` : evidence;
     proofDialog.showModal();
     proofDialog.scrollTop = 0;
   });
@@ -201,10 +210,7 @@
     if (!trigger) return;
     const item = data.experience[Number(trigger.dataset.galleryIndex)];
     $("#proof-title").textContent = item.title;
-    const sections = item.gallery.map(({ title, images, layout }) => `<section class="activity-gallery-section"><h3>${escape(title)}</h3><div class="activity-gallery-grid${layout === "pages" ? " activity-gallery-pages" : ""}">${images.map(({ src, caption }) => {
-      const image = safeUrl(src, { asset: true });
-      return `<figure><a href="${escape(image)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(caption)} (새 탭에서 크게 보기)"><img src="${escape(image)}" alt="${escape(caption)}" loading="lazy"></a><figcaption>${escape(caption)}</figcaption></figure>`;
-    }).join("")}</div></section>`).join("");
+    const sections = gallerySections(item.gallery);
     const video = item.galleryVideo;
     const player = youtubePlayer(video);
     const videoSection = player ? `<section class="activity-gallery-section"><h3>${escape(video.title)}</h3>${player}</section>` : "";
