@@ -151,7 +151,11 @@
     if (!project) return;
     detailTrigger = trigger;
     const metadata = [project.period, project.role && `역할 · ${project.role}`, project.team].filter(Boolean);
-    const player = youtubePlayer(project.demoVideo);
+    const video = project.demoVideo;
+    const videoSrc = safeUrl(video?.src, { asset: true });
+    const player = videoSrc
+      ? `<video class="demo-player" src="${escape(videoSrc)}" aria-label="${escape(video.title)}" controls playsinline preload="metadata"></video>`
+      : youtubePlayer(video);
     const videoSection = player ? `<section class="dialog-section dialog-demo" aria-labelledby="dialog-demo-title"><h3 id="dialog-demo-title">시연 영상</h3><p>서비스 배포는 중단되어 시연 영상으로 기능을 소개합니다.</p>${player}</section>` : "";
     $("#dialog-content").innerHTML = `${cover(project, "dialog-cover")}<p class="dialog-category">${escape(project.category)}</p><h2 class="dialog-title" id="dialog-title">${escape(project.title)}</h2>${project.summary ? `<p class="dialog-summary">${escape(project.summary)}</p>` : ""}${metadata.length ? `<div class="dialog-metadata">${metadata.map((value) => `<span>${escape(value)}</span>`).join("")}</div>` : ""}${tagList(project.tags)}${(project.details || []).map(projectDetail).join("")}<div class="dialog-links">${link(project.links?.github, "GitHub", "button button-outline")}${link(project.links?.demo, "서비스 보기", "button")}${link(project.links?.document, "문서 보기", "button button-outline")}</div>`;
     const dialogContent = $("#dialog-content");
@@ -173,7 +177,7 @@
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
   dialog.addEventListener("close", () => {
-    if (!dialog.open) dialog.querySelector(".youtube-player")?.remove();
+    if (!dialog.open) dialog.querySelector(".demo-player, .youtube-player")?.remove();
     document.body.classList.remove("modal-open");
     detailTrigger?.focus();
   });

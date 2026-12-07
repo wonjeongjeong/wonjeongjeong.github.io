@@ -254,7 +254,7 @@ window.PORTFOLIO = {
       role: "프론트엔드 · AI 개발",
       tags: ["Kotlin", "Retrofit", "Flask", "Gemini API", "Elastic Beanstalk", "Redis OSS"],
       links: { github: "https://github.com/GreenSnail-kau" },
-      demoVideo: { youtubeId: "Kr0dT2_YbVw", title: "꾸준 시연 영상" },
+      demoVideo: { src: "assets/꾸준_시연영상.mp4", title: "꾸준 시연 영상" },
       summary: "경계선 지능인이 자기 속도로 글의 문맥을 파악하고 일상 대화를 연습할 수 있도록 만든 Android 앱입니다. 저는 Gemini 기반 학습 기능과 Android 화면을 개발하고 Flask AI 서버의 배포를 맡았습니다.",
       details: [
         {
